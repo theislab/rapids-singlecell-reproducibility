@@ -1,0 +1,49 @@
+Dataset,Device,Machine,Number of GPUs,Step,Warm-up 1 [sec],Run 1 [sec],Run 2 [sec],Run 3 [sec],Run 4 [sec],Run 5 [sec]
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,Dask cluster setup,3.96,3.87,3.85,3.88,3.95,3.77
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,Open zarr lazily,11.3,10.9,10.9,11.2,11.2,10.9
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,calculate_qc_metrics,67,67,66,67,67,66
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,normalize_total,0.0109,0.00896,0.0105,0.00968,0.012,0.0118
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,highly_variable_genes,148,146,147,147,146,146
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,scale,2.6,2.44,2.22,2.47,2.33,2.4
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,pca,36.1,11.8,12,11.7,12.2,12
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,Preprocessing time,255.045,228.384,228.438,228.771,228.788,228.078
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,neighbors,66,60,61,60,61,60
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,umap,36.7,36.8,36.6,36.8,36.8,36.8
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,leiden,16.7,16.8,16.6,16.9,16.8,16.6
+10M cells,GPU,RTX PRO 6000 Blackwell Server Edition,2,Total workflow time,375.027,342.716,343.232,343.345,343.468,342.206
+10M cells,GPU,B200,2,Dask cluster setup,4.77,4.9,4.82,4.66,4.8,4.87
+10M cells,GPU,B200,2,Open zarr lazily,11.5,11.2,11.2,11.4,11,11.3
+10M cells,GPU,B200,2,calculate_qc_metrics,64,64,64,64,65,64
+10M cells,GPU,B200,2,normalize_total,0.0113,0.0113,0.0109,0.0105,0.00815,0.00926
+10M cells,GPU,B200,2,highly_variable_genes,146,141,141,142,141,141
+10M cells,GPU,B200,2,scale,2.65,2.7,2.34,2.35,2.21,2.26
+10M cells,GPU,B200,2,pca,35,10.8,11.1,10.8,11,11.3
+10M cells,GPU,B200,2,Preprocessing time,248.86,220.331,220.351,219.66,220.119,220.003
+10M cells,GPU,B200,2,neighbors,60,54.7,57.1,56.3,55,54.2
+10M cells,GPU,B200,2,umap,31.5,31.5,31.4,31.4,31.5,31.6
+10M cells,GPU,B200,2,leiden,13,12.8,12.9,13.5,12.8,13
+10M cells,GPU,B200,2,Total workflow time,353.38,319.431,321.811,320.943,319.483,318.734
+10M cells,GPU,H200,2,Dask cluster setup,4.61,4.79,4.47,4.64,4.44,4.59
+10M cells,GPU,H200,2,Open zarr lazily,14.9,12.6,12.9,12.8,12.9,13
+10M cells,GPU,H200,2,calculate_qc_metrics,70,71,69,69,68,68
+10M cells,GPU,H200,2,normalize_total,0.012,0.0125,0.0108,0.00972,0.0107,0.0155
+10M cells,GPU,H200,2,highly_variable_genes,170,153,153,152,152,153
+10M cells,GPU,H200,2,scale,2.64,2.3,2.46,2.49,2.46,2.66
+10M cells,GPU,H200,2,pca,40.1,12.6,12.6,12.4,12.6,12.4
+10M cells,GPU,H200,2,Preprocessing time,284.453,240.184,238.499,237.376,236.291,237.13
+10M cells,GPU,H200,2,neighbors,64,62,58.6,58.7,58.2,58.3
+10M cells,GPU,H200,2,umap,41.1,40.9,41.3,41.3,41.2,41.2
+10M cells,GPU,H200,2,leiden,16.6,16.5,16.3,16.4,16.6,16.4
+10M cells,GPU,H200,2,Total workflow time,406.829,359.713,354.722,353.849,352.354,353.037
+10M cells,CPU,EPYC 9654 (2 sockets),0,Dask cluster setup,0.587,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,Open zarr lazily,13.4,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,calculate_qc_metrics,2135,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,normalize_total,0.0126,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,highly_variable_genes,88,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,scale,4.45,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,pca,107,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,Preprocessing time,2335.06,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,neighbors,245,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,umap,19185,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,leiden,14070,,,,,
+10M cells,CPU,EPYC 9654 (2 sockets),0,Total workflow time,35836.444,,,,,

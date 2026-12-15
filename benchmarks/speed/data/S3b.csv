@@ -1,0 +1,24 @@
+Dataset,Device,Machine,Number of GPUs,Step,Warm-up 1 [sec],Run 1 [sec],Run 2 [sec],Run 3 [sec],Run 4 [sec],Run 5 [sec]
+100M cells,GPU,B200,8,Imports and LocalCUDACluster setup,15.5,15.1,14.1,14.4,14.4,14.6
+100M cells,GPU,B200,8,anndata_to_GPU,0.22,0.046,0.046,0.0425,0.0427,0.0469
+100M cells,GPU,B200,8,normalize_total,0.00925,0.00729,0.00742,0.00861,0.00688,0.00696
+100M cells,GPU,B200,8,highly_variable_genes,107,110,110,110,110,110
+100M cells,GPU,B200,8,Subset to highly variable genes,113,112,112,112,112,114
+100M cells,GPU,B200,8,scale,112,112,113,113,113,114
+100M cells,GPU,B200,8,pca,3.07,3.02,3.32,2.22,2.91,3.08
+100M cells,GPU,B200,8,X_to_CPU,63,56.8,60,60,57.5,58.3
+100M cells,GPU,B200,8,neighbors,359,403,375,371,368,444
+100M cells,GPU,B200,8,umap,238,238,238,238,238,240
+100M cells,GPU,B200,8,leiden,201,194,197,196,196,197
+100M cells,GPU,B200,8,Workflow total (notebook timer),1201.0238,1232.4596,1213.0927,1205.1641,1200.7764,1283.5786
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,Imports,2,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,Settings,0,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,Dask cluster setup,0,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,Open zarr lazily,88,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,normalize_total + log1p,0,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,highly_variable_genes,246,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,Subset to highly variable genes,125,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,scale,127,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,pca,254,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,X_pca compute,376,,,,,
+100M cells,CPU,"AMD EPYC 9654, 2 sockets, 768 GB",0,neighbors,1026,,,,,

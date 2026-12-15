@@ -161,6 +161,9 @@ cython_debug/
 #.idea/
 
 data
+!benchmarks/speed/data/
+benchmarks/speed/data/*
+!benchmarks/speed/data/S*.csv
 lightning_logs
 *.h5ad
 *.h5mu
@@ -178,3 +181,6 @@ cache
 *.benchmark.tsv
 *.prof
 .vscode
+
+# macOS
+.DS_Store
