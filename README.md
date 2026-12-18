@@ -4,15 +4,16 @@ This repository contains all scripts to reproduce the associated publication.
 
 ## Use cases
 
-- [`use_cases/100M-working.ipynb`](use_cases/100M-working.ipynb) contains the Dask-based
-  Tahoe-100M workflow.
 - [`benchmarks/speed/notebooks`](benchmarks/speed/notebooks) contains the matching CPU and GPU
   benchmark notebooks for 1 million (`1M_bench_*`), 11.4 million (`10M_bench_*`) and 100 million
   cells (`100M_bench_*`), as run with rapids-singlecell 0.17.0. The notebooks are committed
   without outputs: they were developed before the 0.17.0 release, and the runs in the
   supplementary tables were made with them afterwards on 0.17.0.
 - [`benchmarks/speed/scripts`](benchmarks/speed/scripts) contains the Harmony, energy distance
-  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4.
+  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4, and
+  [`tahoe_to_zarr.py`](benchmarks/speed/scripts/tahoe_to_zarr.py), which merges the public
+  per-plate h5ad files of Tahoe-100M into the chunked Zarr store that the Dask-based 100 million
+  cell workflow ([`100M_bench_gpu.ipynb`](benchmarks/speed/notebooks/100M_bench_gpu.ipynb)) reads.
 - [`benchmarks/speed/supplementary_tables.xlsx`](benchmarks/speed/supplementary_tables.xlsx)
   contains Supplementary Tables 1 to 5 and the runtime of every individual run. To read them on
   GitHub, see [`TABLES.md`](benchmarks/speed/TABLES.md) or the CSVs in
