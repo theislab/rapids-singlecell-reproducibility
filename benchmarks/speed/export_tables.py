@@ -59,6 +59,8 @@ def fmt(cell) -> str:
         return str(value)
     if isinstance(value, (int, float)):
         if cell.number_format == "General":
+            if isinstance(value, float) and value.is_integer():
+                return str(int(value))
             return repr(value)  # Raw measurements: keep full precision.
         return apply_number_format(value, cell.number_format)
     return str(value).strip()
