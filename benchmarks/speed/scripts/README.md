@@ -25,8 +25,20 @@ benchmarks/speed/
     ├── cell_atlas.zarr          # 11,441,407 cells, obs["donor_id"]
     ├── zarr_pca.npy             # PCs of cell_atlas.zarr
     ├── perturbai.zarr           # PerturbAI atlas, X and obs["target_gene"]
-    └── pca_perturbai.npy        # PCs of perturbai.zarr
+    ├── pca_perturbai.npy        # PCs of perturbai.zarr
+    └── tahoe_merged.zarr        # Tahoe-100M, read by the 100M notebooks
 ```
+
+`tahoe_merged.zarr` is built from the 14 public per-plate h5ad files of Tahoe-100M
+(`plate1_filt_Vevo_Tahoe100M_WServicesFrom_ParseGigalab.h5ad` to `plate14_…`):
+
+```sh
+uv run python benchmarks/speed/scripts/tahoe_to_zarr.py <folder with the plate files>
+```
+
+The cells are concatenated on disk with `anndata.experimental.concat_on_disk`, and `obs` gains a
+`plate` column. The Hugging Face release of Tahoe-100M is in Parquet; the Tahoe team's tutorial
+covers its conversion to AnnData.
 
 ## Running
 
