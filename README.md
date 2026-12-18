@@ -4,12 +4,68 @@ This repository contains all scripts to reproduce the associated publication.
 
 ## Use cases
 
-TODO
+- [`benchmarks/speed/notebooks`](benchmarks/speed/notebooks) contains the matching CPU and GPU
+  benchmark notebooks for 1 million (`1M_bench_*`), 11.4 million (`10M_bench_*`) and 100 million
+  cells (`100M_bench_*`), as run with rapids-singlecell 0.17.0. The notebooks are committed
+  without outputs: they were developed before the 0.17.0 release, and the runs in the
+  supplementary tables were made with them afterwards on 0.17.0.
+- [`benchmarks/speed/scripts`](benchmarks/speed/scripts) contains the Harmony, energy distance
+  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4, and
+  [`tahoe_to_zarr.py`](benchmarks/speed/scripts/tahoe_to_zarr.py), which merges the public
+  per-plate h5ad files of Tahoe-100M into the chunked Zarr store that the Dask-based 100 million
+  cell workflow ([`100M_bench_gpu.ipynb`](benchmarks/speed/notebooks/100M_bench_gpu.ipynb)) reads.
+- [`benchmarks/speed/supplementary_tables.xlsx`](benchmarks/speed/supplementary_tables.xlsx)
+  contains Supplementary Tables 1 to 5 and the runtime of every individual run. To read them on
+  GitHub, see [`TABLES.md`](benchmarks/speed/TABLES.md) or the CSVs in
+  [`benchmarks/speed/tables`](benchmarks/speed/tables); regenerate both with
+  `uv run benchmarks/speed/export_tables.py`.
+- [`benchmarks/speed/environment`](benchmarks/speed/environment) lists the installed packages of
+  the 0.17.0 benchmark environments (x86_64 and aarch64, CUDA 12 and 13).
+- [`benchmarks/speed/figs`](benchmarks/speed/figs) contains the source figures.
 
-## Reproducibility
+## Environment
 
-TODO
+`pyproject.toml` and `uv.lock` pin the environment the benchmarks use (rapids-singlecell 0.17.0,
+CUDA 13, Python 3.13) and the CPU reference packages. `uv sync` installs
+it, including this repository in editable mode.
 
-## Run time
+## CPU/GPU equivalence
 
-TODO
+[`benchmarks/comparison`](benchmarks/comparison) runs scanpy, squidpy, decoupler or pertpy on the
+CPU and rapids-singlecell on the GPU on the same input (`scanpy_core/`, `scanpy_extended/`,
+`squidpy/`, `decoupler/`, `pertpy/`, `biological_pipeline/`). Each script stores both outputs as
+Zarr; [`evaluate.py`](benchmarks/comparison/evaluate.py) then computes the comparison metrics and
+scores them against [`criteria.py`](benchmarks/comparison/criteria.py), the one place thresholds
+are written.
+
+```bash
+uv run benchmarks/comparison/run_structured.py                               # everything
+uv run benchmarks/comparison/run_structured.py scanpy_core/preprocessing.py  # a subset
+EQUIVALENCE_OUT=<run> uv run benchmarks/comparison/evaluate.py             # re-score a run, no GPU
+```
+
+Everything a run writes goes to `out/`, or to `$EQUIVALENCE_OUT`. The same suite ships as a container, which needs only an
+NVIDIA driver on the host:
+
+```bash
+docker build -t rsc-equivalence .
+docker run --rm --gpus all -v "$PWD/out:/out" rsc-equivalence
+```
+
+### Results
+
+[`COMPARISON_RESULTS.md`](COMPARISON_RESULTS.md) is the generated report of the last full run: hardware, package
+versions, every criterion with its observed value, and every measurement recorded without a
+verdict. It is the only committed output. To update it after a full run:
+
+```bash
+cp out/report/summary.md COMPARISON_RESULTS.md
+```
+
+### Criteria
+
+- Preprocessing, HVG selection, PCA and ligrec means use `numpy.allclose` with `atol` raised to float32
+  resolution; the value at numpy's default `atol` is reported alongside, without a verdict. Other
+  outputs are gated on correlation or agreement.
+- UMAP is held to the CPU's own seed-to-seed variation.
+- Harmony compares `harmony2` with harmonypy 2, both with `max_iter_harmony=20`.

@@ -1,0 +1,9 @@
+.git
+.venv
+.ruff_cache
+.pytest_cache
+.claude
+**/data
+out
+**/__pycache__
+benchmarks/speed/notebooks

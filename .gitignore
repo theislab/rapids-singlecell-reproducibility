@@ -181,6 +181,11 @@ cache
 *.benchmark.tsv
 *.prof
 .vscode
+out/
+
+# Benchmark inputs read by benchmarks/speed/scripts (not committed)
+benchmarks/speed/zarr/
+benchmarks/speed/h5/
 
 # macOS
 .DS_Store
