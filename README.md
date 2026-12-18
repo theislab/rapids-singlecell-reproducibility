@@ -30,6 +30,11 @@ uv run benchmarks/comparison/run_structured.py scanpy_core/preprocessing.py  # a
 EQUIVALENCE_OUT=<run> uv run benchmarks/comparison/evaluate.py             # re-score a run, no GPU
 ```
 
+Scripts that need a newer rapids-singlecell than the installed one are skipped, not failed: the
+minimum version of each is listed in `benchmarks/comparison/versions.py`, and the report names the
+skipped scripts and why. With the pinned 0.17.0, `spatial_neighbors`, `nhood`, `ripley`, `sepal`,
+`scanpy_core/utilities` and `decoupler/activity_extra` are skipped.
+
 Everything a run writes goes to `out/`, or to `$EQUIVALENCE_OUT`. The same suite ships as a container, which needs only an
 NVIDIA driver on the host:
 

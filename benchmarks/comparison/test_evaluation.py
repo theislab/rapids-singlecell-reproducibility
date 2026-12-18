@@ -85,3 +85,29 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             case()
             print(f"ok {name}")
+
+
+def test_scripts_needing_a_newer_rapids_singlecell_are_skipped() -> None:
+    import ast
+    from pathlib import Path
+
+    from packaging.version import Version
+
+    from benchmarks.comparison.versions import MINIMUM_RSC_VERSION, skip_reason
+
+    # run_structured.py runs the suite on import, so read its SCRIPTS list from the source.
+    runner = ast.parse((Path(__file__).parent / "run_structured.py").read_text())
+    scripts = next(
+        ast.literal_eval(node.value)
+        for node in runner.body
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "SCRIPTS" for t in node.targets)
+    )
+    assert set(MINIMUM_RSC_VERSION) <= set(scripts)
+    assert skip_reason("squidpy/sepal.py", Version("0.17.0")) == "needs rapids-singlecell >= 0.18.1, installed 0.17.0"
+    assert skip_reason("squidpy/sepal.py", Version("0.18.1")) is None
+    # A release candidate of the minimum release is new enough.
+    assert skip_reason("scanpy_core/utilities.py", Version("0.19.0rc1")) is None
+    assert skip_reason("scanpy_core/utilities.py", Version("0.18.1")) is not None
+    # Unlisted scripts run on any version, and an unknown version never skips.
+    assert skip_reason("scanpy_core/harmony.py", Version("0.1.0")) is None
+    assert skip_reason("squidpy/sepal.py", None) is None
