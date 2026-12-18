@@ -1,0 +1,22 @@
+Supplementary Table 5. Energy and peak memory per benchmark,,,,,
+"Energy per run is the energy of a benchmark divided by its number of runs, warm-up runs included. GPU rows count the GPU board energy plus the CPU package energy of the host; CPU rows count the CPU package energy. The energy ratio divides the energy per CPU run by the energy per GPU run. For the Wilcoxon test, one run comprises both comparisons. CPU: AMD EPYC 9654.",,,,,
+Workload,Hardware,Energy per run (Wh),"Energy ratio, CPU over GPU",Peak GPU memory (GiB),Peak host memory (GB)
+"Standard workflow, 1 million cells",CPU,250,,,124.5
+,B200,11.3,22.1×,90.1,95.5
+,H200,12.1,20.6×,70.8,68.8
+,RTX PRO 6000 BSE,8.38,29.8×,72.0,59.4
+,"RTX 5090, managed memory",6.52,38.3×,31.4,105.0
+"Out-of-core workflow, 11.4 million cells",CPU,"2,296",,,542.1
+,2× B200,91.8,25.0×,131.1,131.0
+,2× H200,84.1,27.3×,103.0,102.8
+,2× RTX PRO 6000 BSE,59.3,38.7×,78.9,106.2
+"Out-of-core workflow, 100 million cells",8× B200,960,,89.3,601.7
+Energy distance,CPU,69.4,,,22.3
+,2× B200,2.50,27.8×,89.5,63.8
+,2× H200,2.56,27.1×,70.2,27.2
+,2× RTX PRO 6000 BSE,1.43,48.6×,47.8,38.3
+Wilcoxon rank-sum test,CPU,154,,,439.2
+,2× B200,3.39,45.6×,89.5,324.6
+,2× H200,3.23,47.8×,70.2,295.9
+,2× RTX PRO 6000 BSE,2.84,54.3×,47.8,307.5
+Energy was measured per benchmark task. The CPU workflow on 11.4 million cells was run once. No CPU baseline completed on 100 million cells.,,,,,
