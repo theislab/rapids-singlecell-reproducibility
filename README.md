@@ -20,7 +20,7 @@ This repository contains all scripts to reproduce the associated publication.
   [`benchmarks/speed/tables`](benchmarks/speed/tables); regenerate both with
   `uv run benchmarks/speed/export_tables.py`. Supplementary Table 4 (agreement between
   rapids-singlecell and its CPU references) summarizes
-  [`COMPARISON_RESULTS.md`](benchmarks/comparison/COMPARISON_RESULTS.md).
+  [`COMPARISON_RESULTS.md`](COMPARISON_RESULTS.md).
 - [`benchmarks/speed/environment`](benchmarks/speed/environment) lists the installed packages of
   the 0.17.0 benchmark environments (x86_64 and aarch64, CUDA 12 and 13).
 - [`benchmarks/speed/runtime_plots.ipynb`](benchmarks/speed/runtime_plots.ipynb) draws the runtime

@@ -23,7 +23,7 @@ _Every number in Tables 1 to 3, 5 and 6 is a formula over the two run tabs._
 
 _Source of the run tabs: benchmark runs of rapids-singlecell v0.17.0 on dedicated benchmarking hardware; the workstation Harmony baselines were run by the authors. The columns 'Mean of timed runs' to 'Median of timed runs' are computed in this workbook._
 
-_Supplementary Table 4 (agreement between rapids-singlecell and its CPU reference implementations) is not part of this workbook. Its values come from the CPU/GPU equivalence report, benchmarks/comparison/COMPARISON_RESULTS.md in the reproducibility repository._
+_Supplementary Table 4 (agreement between rapids-singlecell and its CPU reference implementations) is not part of this workbook. Its values come from the CPU/GPU equivalence report, COMPARISON_RESULTS.md at the root of the reproducibility repository._
 
 ## Table 1
 
