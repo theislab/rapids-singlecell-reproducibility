@@ -21,7 +21,10 @@ This repository contains all scripts to reproduce the associated publication.
   `uv run benchmarks/speed/export_tables.py`.
 - [`benchmarks/speed/environment`](benchmarks/speed/environment) lists the installed packages of
   the 0.17.0 benchmark environments (x86_64 and aarch64, CUDA 12 and 13).
-- [`benchmarks/speed/figs`](benchmarks/speed/figs) contains the source figures.
+- [`benchmarks/speed/runtime_plots.ipynb`](benchmarks/speed/runtime_plots.ipynb) draws the runtime
+  and speedup figures in [`benchmarks/speed/figs`](benchmarks/speed/figs) from the per-run timings in
+  [`benchmarks/speed/data`](benchmarks/speed/data) (`S1.csv`: 1 million cells, `S2.csv`: Harmony,
+  `S3a.csv`/`S3b.csv`: 11.4 million and 100 million cells), the same runs as in the supplementary tables.
 
 ## Environment
 
