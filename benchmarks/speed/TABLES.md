@@ -1,7 +1,7 @@
 # Supplementary tables
 
 Generated from `supplementary_tables.xlsx` by `export_tables.py`; do not edit by hand.
-The workbook is the source: every number in Tables 1 to 5 is a formula over the run tabs.
+The workbook is the source: every number in Tables 1 to 3, 5 and 6 is a formula over the run tabs.
 The run tabs are only in `tables/`, as CSV.
 
 ## Overview
@@ -13,15 +13,17 @@ The run tabs are only in `tables/`, as CSV.
 | Table 1 | Runtime per step of the standard workflow on 1 million cells |
 | Table 2 | Runtime of Harmony batch correction |
 | Table 3 | Runtime per step of the out-of-core workflows on 11.4 million and 100 million cells |
-| Table 4 | Runtime of the energy distance and of Wilcoxon rank-sum tests |
 | Table 5 | Energy and peak memory per benchmark |
+| Table 6 | Runtime of the energy distance and of Wilcoxon rank-sum tests |
 | Run totals | Per-run sums of the step runtimes that feed the total rows of Tables 1 and 3 |
 | Workflow runs | Every run of the notebook benchmarks on 1 million, 11.4 million and 100 million cells |
 | Script runs | Every run of the Harmony, energy distance and Wilcoxon benchmarks, the workstation Harmony baselines, and energy and memory |
 
-_Every number in Tables 1 to 5 is a formula over the two run tabs._
+_Every number in Tables 1 to 3, 5 and 6 is a formula over the two run tabs._
 
 _Source of the run tabs: benchmark runs of rapids-singlecell v0.17.0 on dedicated benchmarking hardware; the workstation Harmony baselines were run by the authors. The columns 'Mean of timed runs' to 'Median of timed runs' are computed in this workbook._
+
+_Supplementary Table 4 (agreement between rapids-singlecell and its CPU reference implementations) is not part of this workbook. Its values come from the CPU/GPU equivalence report, COMPARISON_RESULTS.md at the root of the reproducibility repository._
 
 ## Table 1
 
@@ -119,29 +121,6 @@ _The total in the main text leaves out the quality-control metrics for 11.4 mill
 
 _The CPU workflow on 100 million cells failed in all three attempts with a segmentation fault during the neighbor search._
 
-## Table 4
-
-**Supplementary Table 4. Runtime of the energy distance and of Wilcoxon rank-sum tests**
-
-Runtimes in seconds, mean ± SD of five timed runs after two warm-up runs, on the PerturbAI whole-brain CRISPR atlas. GPU: rapids-singlecell on two GPUs. CPU: AMD EPYC 9654 with 64 threads, using pertpy 1.3.0 for the energy distance and Scanpy 1.13.0a2 with its illico backend (illico 0.6.0) for the Wilcoxon test. Timings cover the complete function call.
-
-| Test | Implementation | Hardware | Runtime (s) | Speedup over CPU |
-|---|---|---|---|---|
-| Energy distance to non-targeting cells | pertpy | CPU | 633 ± 26 |  |
-|  | rapids-singlecell | 2× B200 | 9.14 ± 0.02 | 69.2× |
-|  | rapids-singlecell | 2× H200 | 9.45 ± 0.01 | 67.0× |
-|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 6.97 ± 0.04 | 90.7× |
-| Wilcoxon test, each perturbation against non-targeting cells | Scanpy with illico | CPU | 1,187 ± 163 |  |
-|  | rapids-singlecell | 2× B200 | 5.16 ± 0.04 | 230× |
-|  | rapids-singlecell | 2× H200 | 6.29 ± 0.24 | 189× |
-|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 6.27 ± 0.03 | 189× |
-| Wilcoxon test, each perturbation against all other cells | Scanpy with illico | CPU | 1,288 ± 309 |  |
-|  | rapids-singlecell | 2× B200 | 6.86 ± 0.36 | 188× |
-|  | rapids-singlecell | 2× H200 | 7.66 ± 0.21 | 168× |
-|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 7.99 ± 0.21 | 161× |
-
-_The CPU timing of the Wilcoxon test covers the complete Scanpy call, including result assembly; calling illico directly is faster and was not benchmarked._
-
 ## Table 5
 
 **Supplementary Table 5. Energy and peak memory per benchmark**
@@ -170,6 +149,29 @@ Energy per run is the energy of a benchmark divided by its number of runs, warm-
 |  | 2× RTX PRO 6000 BSE | 2.84 | 54.3× | 47.8 | 307.5 |
 
 _Energy was measured per benchmark task. The CPU workflow on 11.4 million cells was run once. No CPU baseline completed on 100 million cells._
+
+## Table 6
+
+**Supplementary Table 6. Runtime of the energy distance and of Wilcoxon rank-sum tests**
+
+Runtimes in seconds, mean ± SD of five timed runs after two warm-up runs, on the PerturbAI whole-brain CRISPR atlas. GPU: rapids-singlecell on two GPUs. CPU: AMD EPYC 9654 with 64 threads, using pertpy 1.3.0 for the energy distance and Scanpy 1.13.0a2 with its illico backend (illico 0.6.0) for the Wilcoxon test. Timings cover the complete function call.
+
+| Test | Implementation | Hardware | Runtime (s) | Speedup over CPU |
+|---|---|---|---|---|
+| Energy distance to non-targeting cells | pertpy | CPU | 633 ± 26 |  |
+|  | rapids-singlecell | 2× B200 | 9.14 ± 0.02 | 69.2× |
+|  | rapids-singlecell | 2× H200 | 9.45 ± 0.01 | 67.0× |
+|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 6.97 ± 0.04 | 90.7× |
+| Wilcoxon test, each perturbation against non-targeting cells | Scanpy with illico | CPU | 1,187 ± 163 |  |
+|  | rapids-singlecell | 2× B200 | 5.16 ± 0.04 | 230× |
+|  | rapids-singlecell | 2× H200 | 6.29 ± 0.24 | 189× |
+|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 6.27 ± 0.03 | 189× |
+| Wilcoxon test, each perturbation against all other cells | Scanpy with illico | CPU | 1,288 ± 309 |  |
+|  | rapids-singlecell | 2× B200 | 6.86 ± 0.36 | 188× |
+|  | rapids-singlecell | 2× H200 | 7.66 ± 0.21 | 168× |
+|  | rapids-singlecell | 2× RTX PRO 6000 BSE | 7.99 ± 0.21 | 161× |
+
+_The CPU timing of the Wilcoxon test covers the complete Scanpy call, including result assembly; calling illico directly is faster and was not benchmarked._
 
 ## Run totals
 

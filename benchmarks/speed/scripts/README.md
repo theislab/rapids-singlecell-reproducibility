@@ -1,6 +1,6 @@
 # Harmony, energy distance and Wilcoxon benchmarks
 
-Scripts behind Supplementary Tables 2, 4 and 5 (rapids-singlecell 0.17.0). Each script runs two
+Scripts behind Supplementary Tables 2, 5 and 6 (rapids-singlecell 0.17.0). Each script runs two
 warm-up runs and five timed runs in one process and prints every runtime and the median. Data
 loading is not timed. Settings (data path, threads, GPUs, number of runs) are constants at the top
 of each script.
