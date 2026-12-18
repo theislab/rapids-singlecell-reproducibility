@@ -72,6 +72,9 @@ def render_csv(summary: dict, output: Path) -> None:
 
 
 def render_markdown(summary: dict, execution: dict, output: Path, hardware: Path) -> None:
+    # Records from before skipping existed carry no "skipped" key.
+    skipped = [item for item in execution["executions"] if item.get("skipped")]
+    ran = [item for item in execution["executions"] if not item.get("skipped")]
     versions = {}
     for record in summary["records"]:
         for package, package_version in record["versions"].items():
@@ -93,7 +96,8 @@ def render_markdown(summary: dict, execution: dict, output: Path, hardware: Path
         ),
         f"- Overall: **{status(summary['passed'])}**",
         f"- Gating metrics passing: **{summary['n_passed_metrics']}/{summary['n_metrics']}**",
-        f"- Scripts completing successfully: **{sum(item['passed'] for item in execution['executions'])}/{len(execution['executions'])}**",
+        f"- Scripts completing successfully: **{sum(item['passed'] for item in ran)}/{len(ran)}**",
+        *([f"- Scripts skipped for the installed rapids-singlecell: **{len(skipped)}**"] if skipped else []),
         "",
         "## Software versions",
         "",
@@ -156,7 +160,12 @@ def render_markdown(summary: dict, execution: dict, output: Path, hardware: Path
         for method, metric in recorded:
             lines.append(f"| `{method}` | `{metric['metric']}` | {metric['observed']:.8g} |")
 
-    incomplete = [item for item in execution["executions"] if not item["passed"]]
+    if skipped:
+        lines.extend(["", "## Skipped scripts", ""])
+        lines.extend(["| Script | Reason |", "| --- | --- |"])
+        lines.extend(f"| `{item['script']}` | {item['reason']} |" for item in skipped)
+
+    incomplete = [item for item in ran if not item["passed"]]
     if incomplete:
         lines.extend(["", "## Incomplete or failing scripts", ""])
         lines.extend(["| Script | Exit code | Result record | Log |", "| --- | ---: | --- | --- |"])
