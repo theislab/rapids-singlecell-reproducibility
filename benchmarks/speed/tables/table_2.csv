@@ -1,0 +1,28 @@
+Supplementary Table 2. Runtime of Harmony batch correction,,,,,
+"Median runtime in seconds of five timed runs after two warm-up runs (three timed runs for some workstation baselines). All implementations ran the Harmony2 model on 50 principal components for 10 outer and 4 clustering iterations with convergence checks disabled. rapids-singlecell ran on a single GPU. Server CPU: AMD EPYC 9654. Workstation CPU: AMD Threadripper PRO 7975WX. CPU runs used 8 threads; on the workstation, harmonypy was built from source for Python 3.14.",,,,,
+Dataset,Implementation,Hardware,Median runtime (s),"Speedup over harmonypy, server CPU","Speedup over harmonypy, workstation CPU"
+"213,082 cells",rapids-singlecell,B200,0.313,151×,83.7×
+,rapids-singlecell,H200,0.344,138×,76.2×
+,rapids-singlecell,RTX PRO 6000 BSE,0.579,81.8×,45.3×
+,rapids-singlecell,RTX 5090,0.496,95.5×,52.8×
+,harmonypy 2.0.2,Server CPU,47.4,,
+,R harmony 2.0.5,Server CPU,131,,
+,harmonypy 2.0.2,Workstation CPU,26.2,,
+,R harmony 2.0.5,Workstation CPU,58.4,,
+"2,432,775 cells",rapids-singlecell,B200,0.984,"1,266×",623×
+,rapids-singlecell,H200,1.051,"1,186×",583×
+,rapids-singlecell,RTX PRO 6000 BSE,1.577,790×,388×
+,rapids-singlecell,RTX 5090,1.410,884×,434×
+,harmonypy 2.0.2,Server CPU,"1,246",,
+,R harmony 2.0.5,Server CPU,"1,947",,
+,harmonypy 2.0.2,Workstation CPU,613,,
+,R harmony 2.0.5,Workstation CPU,829,,
+"11,441,407 cells",rapids-singlecell,B200,4.909,,534×
+,rapids-singlecell,H200,4.840,,542×
+,rapids-singlecell,RTX PRO 6000 BSE,5.764,,455×
+,rapids-singlecell,RTX 5090,5.051,,519×
+,harmonypy 2.0.2,Server CPU,not completed,,
+,R harmony 2.0.5,Server CPU,not completed,,
+,harmonypy 2.0.2,Workstation CPU,"2,623",,
+,R harmony 2.0.5,Workstation CPU,"4,044",,
+"On 11,441,407 cells, the server CPU runs were stopped at the run limit before two warm-up and five timed runs had completed.",,,,,

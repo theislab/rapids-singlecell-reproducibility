@@ -1,0 +1,100 @@
+All times in seconds. Each script ran two warm-up runs and five timed runs in one process; the warm-ups are excluded from all statistics. Speedup columns = CPU median / GPU median. Harmony runs used a fixed number of iterations (convergence checks disabled).,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Test,Dataset,Comparison,Implementation,Device,Machine,GPUs,Warm-up 1,Warm-up 2,Run 1,Run 2,Run 3,Run 4,Run 5,Median (s),Min (s),Max (s),Speedup vs harmonypy / pertpy / scanpy,Speedup vs R harmony,,,,,Mean of timed runs (s),SD of timed runs (s),Display format,Mean ± SD (s),Median of timed runs (s)
+Harmony,cell_atlas,,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,1.0,12.69,5.916,5.793,5.776,5.754,5.764,5.723,5.764,5.723,5.793,,,,,,,5.762,0.02620114501,0.00,5.76 ± 0.03,5.764
+Harmony,cell_atlas,,rapids-singlecell,GPU,B200,1.0,12.13,5.57,4.909,5.337,4.83,5.31,4.839,4.909,4.83,5.337,,,,,,,5.045,0.256245,0.00,5.05 ± 0.26,4.909
+Harmony,cell_atlas,,rapids-singlecell,GPU,H200,1.0,11.97,4.864,4.836,4.856,4.835,4.845,4.84,4.84,4.835,4.856,,,,,,,4.8424,0.008561541917,0.00,4.84 ± 0.01,4.84
+Harmony,cell_atlas,,rapids-singlecell,GPU,RTX 5090,1.0,10.62,5.029,5.051,5.036,5.053,5.036,5.054,5.051,5.036,5.054,,,,,,,5.046,0.009192388155,0.00,5.05 ± 0.01,5.051
+Harmony,harmony_250,,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,1.0,7.017,0.579,0.58,0.582,0.579,0.578,0.579,0.579,0.578,0.582,81.8,226.0,,,,,0.5796,0.001516575089,0.000,0.580 ± 0.002,0.579
+Harmony,harmony_250,,rapids-singlecell,GPU,B200,1.0,6.72,0.315,0.314,0.314,0.313,0.313,0.313,0.313,0.313,0.314,151.0,418.0,,,,,0.3134,0.0005477225575,0.000,0.313 ± 0.001,0.313
+Harmony,harmony_250,,rapids-singlecell,GPU,H200,1.0,7.196,0.345,0.344,0.344,0.346,0.344,0.344,0.344,0.344,0.346,138.0,381.0,,,,,0.3444,0.000894427191,0.000,0.344 ± 0.001,0.344
+Harmony,harmony_250,,rapids-singlecell,GPU,RTX 5090,1.0,5.768,0.496,0.496,0.496,0.496,0.496,0.496,0.496,0.496,0.496,95.5,264.0,,,,,0.496,0,0.000,0.496 ± 0.000,0.496
+Harmony,harmony_250,,R harmony,CPU,EPYC 9654 (2 sockets),-,132.6,130.9,130.9,130.9,131.7,130.9,130.8,130.9,130.8,131.7,,,,,,,131.04,0.3714835124,"#,##0",131 ± 0,130.9
+Harmony,harmony_250,,harmonypy,CPU,EPYC 9654 (2 sockets),-,47.75,47.36,47.41,47.45,47.36,47.38,47.32,47.38,47.32,47.45,,,,,,,47.384,0.04929503018,0.0,47.4 ± 0.0,47.38
+Harmony,illumina,,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,1.0,8.208,1.598,1.597,1.567,1.577,1.583,1.568,1.577,1.567,1.597,790.0,1230.0,,,,,1.5784,0.01232071427,0.00,1.58 ± 0.01,1.577
+Harmony,illumina,,rapids-singlecell,GPU,B200,1.0,7.686,0.991,0.988,0.98,0.985,0.98,0.984,0.984,0.98,0.988,1270.0,1980.0,,,,,0.9834,0.003435112807,0.000,0.983 ± 0.003,0.984
+Harmony,illumina,,rapids-singlecell,GPU,H200,1.0,8.165,1.053,1.052,1.045,1.052,1.049,1.051,1.051,1.045,1.052,1190.0,1850.0,,,,,1.0498,0.002949576241,0.00,1.05 ± 0.00,1.051
+Harmony,illumina,,rapids-singlecell,GPU,RTX 5090,1.0,6.855,1.409,1.41,1.407,1.41,1.407,1.41,1.41,1.407,1.41,884.0,1380.0,,,,,1.4088,0.001643167673,0.00,1.41 ± 0.00,1.41
+Harmony,illumina,,R harmony,CPU,EPYC 9654 (2 sockets),-,1925.0,1924.0,1926.0,1970.0,1951.0,1947.0,1944.0,1947.0,1926.0,1970.0,,,,,,,1947.6,15.75753788,"#,##0","1,948 ± 16",1947
+Harmony,illumina,,harmonypy,CPU,EPYC 9654 (2 sockets),-,1246.0,1245.0,1246.0,1242.0,1243.0,1248.0,1248.0,1246.0,1242.0,1248.0,,,,,,,1245.4,2.792848009,"#,##0","1,245 ± 3",1246
+Energy distance,perturbai,,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,2.0,9.598,7.104,7.024,6.994,6.952,6.977,6.927,6.977,6.927,7.024,89.9,,,,,,6.9748,0.03741256473,0.00,6.97 ± 0.04,6.977
+Energy distance,perturbai,,rapids-singlecell,GPU,B200,2.0,11.61,9.148,9.154,9.152,9.132,9.115,9.145,9.145,9.115,9.154,68.6,,,,,,9.1396,0.0162265215,0.00,9.14 ± 0.02,9.145
+Energy distance,perturbai,,rapids-singlecell,GPU,H200,2.0,12.02,9.489,9.464,9.448,9.442,9.449,9.45,9.449,9.442,9.464,66.4,,,,,,9.4506,0.008111719916,0.00,9.45 ± 0.01,9.449
+Energy distance,perturbai,,pertpy,CPU,EPYC 9654 (2 sockets),-,660.7,599.2,630.5,615.8,612.8,627.0,678.2,627.0,612.8,678.2,,,,,,,632.86,26.40583269,"#,##0",633 ± 26,627
+Wilcoxon rank test,perturbai,vs Non_target,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,2.0,31.07,6.268,6.292,6.283,6.217,6.257,6.29,6.283,6.217,6.292,202.0,,,,,,6.2678,0.03164964455,0.00,6.27 ± 0.03,6.283
+Wilcoxon rank test,perturbai,vs Non_target,rapids-singlecell,GPU,B200,2.0,34.8,5.09,5.099,5.198,5.163,5.201,5.137,5.163,5.099,5.201,246.0,,,,,,5.1596,0.04296277458,0.00,5.16 ± 0.04,5.163
+Wilcoxon rank test,perturbai,vs Non_target,rapids-singlecell,GPU,H200,2.0,29.33,6.335,5.856,6.397,6.371,6.392,6.418,6.392,5.856,6.418,198.0,,,,,,6.2868,0.2414036039,0.00,6.29 ± 0.24,6.392
+Wilcoxon rank test,perturbai,vs Non_target,scanpy,CPU,EPYC 9654 (2 sockets),-,1761.0,1094.0,1324.0,1024.0,1268.0,1322.0,995.2,1268.0,995.2,1324.0,,,,,,,1186.64,163.485926,"#,##0","1,187 ± 163",1268
+Wilcoxon rank test,perturbai,vs rest,rapids-singlecell,GPU,RTX PRO 6000 Blackwell Server Edition,2.0,8.271,7.941,8.192,8.043,7.777,8.167,7.766,8.043,7.766,8.192,135.0,,,,,,7.989,0.2064473298,0.00,7.99 ± 0.21,8.043
+Wilcoxon rank test,perturbai,vs rest,rapids-singlecell,GPU,B200,2.0,7.244,6.787,6.789,6.865,6.427,6.816,7.424,6.816,6.427,7.424,159.0,,,,,,6.8642,0.3579451075,0.00,6.86 ± 0.36,6.816
+Wilcoxon rank test,perturbai,vs rest,rapids-singlecell,GPU,H200,2.0,7.913,7.339,7.602,7.891,7.826,7.345,7.641,7.641,7.345,7.891,142.0,,,,,,7.661,0.2143956623,0.00,7.66 ± 0.21,7.641
+Wilcoxon rank test,perturbai,vs rest,scanpy,CPU,EPYC 9654 (2 sockets),-,1744.0,1002.0,1086.0,1066.0,1630.0,1621.0,1036.0,1086.0,1036.0,1630.0,,,,,,,1287.8,308.806088,"#,##0","1,288 ± 309",1086
+"Workstation CPU baselines (Harmony only). Same scripts as on the server: Harmony2 model, 50 PCs, 10 outer x 4 clustering iterations with convergence checks disabled, two warm-up runs. Thread sweep on the 2,432,775-cell dataset (illumina): the PyPI wheel and R harmony are flat from 1 to 32 threads; the source build gains about 9% from 1 to 4 threads and is flat above.",,,,,,,,,,,,,,,,,,,,,,,,,,,
+Dataset,Cells,Implementation / build,Default install,Machine,Threads,Timed runs,Median (s),Min (s),Max (s),Individual runs (s),,,,,,,,,,,,,,,,,
+harmony_250,213082.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),8.0,5.0,58.4,57.6,59.1,57.6; 58.4; 59.1; 57.9; 58.7,,,,,,,,,,,,,,,,,
+harmony_250,213082.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),8.0,3.0,30.1,29.4,30.1,30.1; 30.1; 29.4,,,,,,,,,,,,,,,,,
+harmony_250,213082.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),8.0,5.0,26.2,25.8,26.4,25.8; 26.4; 26.2; 26.2; 26.3,,,,,,,,,,,,,,,,,
+illumina,2432775.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),32.0,3.0,820.8,819.4,830.3,819.4; 820.8; 830.3,,,,,,,,,,,,,,,,,
+illumina,2432775.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),16.0,3.0,831.1,826.1,837.1,826.1; 831.1; 837.1,,,,,,,,,,,,,,,,,
+illumina,2432775.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),8.0,3.0,828.9,822.4,830.3,822.4; 830.3; 828.9,,,,,,,,,,,,,,,,,
+illumina,2432775.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),4.0,3.0,825.0,813.9,830.1,813.9; 830.1; 825.0,,,,,,,,,,,,,,,,,
+illumina,2432775.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),1.0,3.0,822.8,821.8,826.8,821.8; 822.8; 826.8,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),32.0,3.0,722.4,718.6,728.0,722.4; 728.0; 718.6,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),16.0,3.0,736.5,723.2,759.8,723.2; 759.8; 736.5,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),8.0,3.0,726.8,720.7,732.5,732.5; 720.7; 726.8,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),4.0,3.0,721.3,719.5,722.3,721.3; 722.3; 719.5,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),1.0,3.0,722.8,721.2,729.0,729.0; 721.2; 722.8,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),32.0,3.0,627.8,618.1,630.3,627.8; 630.3; 618.1,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),16.0,3.0,620.8,617.6,622.9,620.8; 622.9; 617.6,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),8.0,5.0,612.6,601.0,622.9,622.9; 611.2; 601.0; 612.6; 614.5,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),8.0,3.0,627.9,623.2,628.0,627.9; 628.0; 623.2,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),4.0,3.0,629.7,627.3,638.3,627.3; 629.7; 638.3,,,,,,,,,,,,,,,,,
+illumina,2432775.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),1.0,3.0,687.2,683.3,689.9,689.9; 683.3; 687.2,,,,,,,,,,,,,,,,,
+cell_atlas,11441407.0,R harmony 2.0.5,yes,Threadripper PRO 7975WX (workstation),8.0,3.0,4044.4,3969.6,4082.4,3969.6; 4082.4; 4044.4,,,,,,,,,,,,,,,,,
+cell_atlas,11441407.0,"harmonypy 2.0.2 (PyPI wheel, py3.13)",yes,Threadripper PRO 7975WX (workstation),8.0,3.0,3096.3,3087.2,3122.9,3122.9; 3096.3; 3087.2,,,,,,,,,,,,,,,,,
+cell_atlas,11441407.0,"harmonypy 2.0.2 (source build, py3.14)",no,Threadripper PRO 7975WX (workstation),8.0,3.0,2622.8,2594.4,2684.2,2594.4; 2684.2; 2622.8,,,,,,,,,,,,,,,,,
+"GPU speedups over the workstation CPU, all at 8 threads (harmonypy source build for Python 3.14; for the 2,432,775-cell dataset the five-run median of 612.6 s).",,,,,,,,,,,,,,,,,,,,,,,,,,,
+Dataset,Cells,GPU,GPU median (s),harmonypy WS median (s),Speedup vs harmonypy (WS),R harmony WS median (s),Speedup vs R harmony (WS),,,,,,,,,,,,,,,,,,,,
+harmony_250,"213,082",RTX PRO 6000 SE,0.579,26.2,45.3,58.4,101.0,,,,,,,,,,,,,,,,,,,,
+harmony_250,"213,082",B200,0.313,26.2,83.7,58.4,187.0,,,,,,,,,,,,,,,,,,,,
+harmony_250,"213,082",H200,0.344,26.2,76.2,58.4,170.0,,,,,,,,,,,,,,,,,,,,
+harmony_250,"213,082",RTX 5090,0.496,26.2,52.8,58.4,118.0,,,,,,,,,,,,,,,,,,,,
+illumina,"2,432,775",RTX PRO 6000 SE,1.577,612.6,388.0,828.9,526.0,,,,,,,,,,,,,,,,,,,,
+illumina,"2,432,775",B200,0.984,612.6,623.0,828.9,842.0,,,,,,,,,,,,,,,,,,,,
+illumina,"2,432,775",H200,1.051,612.6,583.0,828.9,789.0,,,,,,,,,,,,,,,,,,,,
+illumina,"2,432,775",RTX 5090,1.41,612.6,434.0,828.9,588.0,,,,,,,,,,,,,,,,,,,,
+cell_atlas,"11,441,407",RTX PRO 6000 SE,5.764,2622.8,455.0,4044.4,702.0,,,,,,,,,,,,,,,,,,,,
+cell_atlas,"11,441,407",B200,4.909,2622.8,534.0,4044.4,824.0,,,,,,,,,,,,,,,,,,,,
+cell_atlas,"11,441,407",H200,4.84,2622.8,542.0,4044.4,836.0,,,,,,,,,,,,,,,,,,,,
+cell_atlas,"11,441,407",RTX 5090,5.051,2622.8,519.0,4044.4,801.0,,,,,,,,,,,,,,,,,,,,
+"Energy and memory. Energy is summed over all runs of a benchmark, warm-ups included (notebooks: 6 runs; scripts: 2 warm-ups + 5 runs; 11.4M CPU workflow: 1 run). GPU energy = GPU board energy; CPU socket energy = CPU package energy (Turbostat); system energy = whole-system energy (IPMI), not measured on the CPU-only host. Ratio = CPU package energy per CPU run / (GPU board + host CPU package energy per GPU run).",,,,,,,,,,,,,,,,,,,,,,,,,,,
+Workload,Implementation,Machine,GPUs,Reported runtime (s),Runs per benchmark,GPU energy (kWh),CPU socket energy (kWh),"System energy, ipmi (kWh)",GPU + host CPU energy per run (kWh),CPU energy ratio (CPU run / GPU run),GPU power avg (W),CPU socket power avg (W),GPU memory max (MiB),Host memory max (MB),,,,,,,,,,,,,
+1M cells (1M.zarr),rapids-singlecell / scanpy,RTX PRO 6000 SE,1.0,30.92,6.0,0.0209,0.0294,0.198,0.008383,29.8,208.9,287.1,73755.0,59418.0,,,,,,,,,,,,,
+1M cells (1M.zarr),rapids-singlecell / scanpy,B200,1.0,25.37,6.0,0.0356,0.0322,0.3383,0.0113,22.1,387.5,344.9,92276.0,95454.0,,,,,,,,,,,,,
+1M cells (1M.zarr),rapids-singlecell / scanpy,H200,1.0,28.34,6.0,0.0275,0.0453,0.2612,0.01213,20.6,252.9,410.2,72495.0,68768.0,,,,,,,,,,,,,
+1M cells (1M.zarr) (managed memory),rapids-singlecell / scanpy,RTX 5090,1.0,71.0,6.0,0.0338,0.0053,0.0783,0.006517,38.3,209.4,32.76,32147.0,105022.0,,,,,,,,,,,,,
+11.4M cells (cell_atlas.zarr),rapids-singlecell / scanpy,RTX PRO 6000 SE,2.0,343.2,6.0,0.1404,0.2155,1.2309,0.05932,38.7,227.0,347.6,80807.0,106180.0,,,,,,,,,,,,,
+11.4M cells (cell_atlas.zarr),rapids-singlecell / scanpy,B200,2.0,319.5,6.0,0.3183,0.2327,2.1709,0.09183,25.0,545.4,397.4,134199.0,131024.0,,,,,,,,,,,,,
+11.4M cells (cell_atlas.zarr),rapids-singlecell / scanpy,H200,2.0,353.8,6.0,0.2026,0.3021,1.5723,0.08412,27.3,311.5,463.7,105430.0,102786.0,,,,,,,,,,,,,
+100M cells (tahoe_merged.zarr),rapids-singlecell / scanpy,B200,8.0,1213.0,6.0,4.7369,1.0211,10.5439,0.9597,,2134.0,459.7,91488.5,601674.0,,,,,,,,,,,,,
+harmony_250.h5ad,harmonypy (CPU),EPYC 9654 (CPU),-,47.38,7.0,,0.0181,,,,,229.6,,20177.0,,,,,,,,,,,,,
+illumina_pca.zarr,rapids-singlecell / scanpy,RTX PRO 6000 SE,1.0,1.577,7.0,,0.0006,,,,,235.5,,,,,,,,,,,,,,,
+illumina_pca.zarr,rapids-singlecell / scanpy,B200,1.0,0.984,7.0,,0.0006,0.0058,,,,336.3,,,,,,,,,,,,,,,
+illumina_pca.zarr,rapids-singlecell / scanpy,H200,1.0,1.051,7.0,,0.0007,0.004,,,,401.4,,,,,,,,,,,,,,,
+illumina_pca.zarr,rapids-singlecell / scanpy,RTX 5090,1.0,1.41,7.0,,0.0001,0.0014,,,,29.0,,,,,,,,,,,,,,,
+illumina_pca.zarr,harmonypy (CPU),EPYC 9654 (CPU),-,1246.17,7.0,,0.4673,,,,,225.1,,27508.0,,,,,,,,,,,,,
+cell_atlas.zarr + zarr_pca.npy,rapids-singlecell / scanpy,RTX PRO 6000 SE,1.0,5.764,7.0,0.0027,0.0026,0.0196,0.0007571,,320.4,263.6,49071.0,40278.0,,,,,,,,,,,,,
+cell_atlas.zarr + zarr_pca.npy,rapids-singlecell / scanpy,B200,1.0,4.909,7.0,0.0016,0.0028,0.0321,0.0006286,,287.4,339.8,91768.0,63519.0,,,,,,,,,,,,,
+cell_atlas.zarr + zarr_pca.npy,rapids-singlecell / scanpy,H200,1.0,4.84,7.0,0.0031,0.0033,0.02,0.0009143,,442.0,405.8,71985.0,30093.0,,,,,,,,,,,,,
+cell_atlas.zarr + zarr_pca.npy,rapids-singlecell / scanpy,RTX 5090,1.0,5.051,7.0,0.0033,0.0002,0.0031,0.0005,,474.9,28.91,16473.0,12727.0,,,,,,,,,,,,,
+perturbai.zarr (energy distance),rapids-singlecell / scanpy,RTX PRO 6000 SE,2.0,6.977,7.0,0.0067,0.0033,0.0289,0.001429,48.6,693.2,283.1,48934.0,38278.0,,,,,,,,,,,,,
+perturbai.zarr (energy distance),rapids-singlecell / scanpy,B200,2.0,9.145,7.0,0.0126,0.0049,0.0605,0.0025,27.8,906.7,322.0,91632.0,63802.0,,,,,,,,,,,,,
+perturbai.zarr (energy distance),rapids-singlecell / scanpy,H200,2.0,9.449,7.0,0.0115,0.0064,0.0459,0.002557,27.1,755.5,402.9,71847.0,27185.0,,,,,,,,,,,,,
+perturbai.zarr (energy distance),pertpy (CPU),EPYC 9654 (CPU),-,627.0,7.0,,0.4857,,,,,464.7,,22295.0,,,,,,,,,,,,,
+perturbai.zarr (Wilcoxon rank test),rapids-singlecell / scanpy,RTX PRO 6000 SE,2.0,6.283,7.0,0.0092,0.0107,0.0584,0.002843,54.3,367.5,404.8,48969.0,307543.0,,,,,,,,,,,,,
+perturbai.zarr (Wilcoxon rank test),rapids-singlecell / scanpy,B200,2.0,5.163,7.0,0.0139,0.0098,0.0868,0.003386,45.6,714.6,448.8,91669.0,324554.0,,,,,,,,,,,,,
+perturbai.zarr (Wilcoxon rank test),rapids-singlecell / scanpy,H200,2.0,6.392,7.0,0.0096,0.013,0.0718,0.003229,47.8,408.1,509.5,71883.0,295939.0,,,,,,,,,,,,,
+perturbai.zarr (Wilcoxon rank test),scanpy (CPU),EPYC 9654 (CPU),-,1267.52,7.0,,1.0797,,,,,239.7,,439153.0,,,,,,,,,,,,,
+1M cells (1M.zarr),scanpy (CPU),EPYC 9654 (CPU),-,3192.55,6.0,,1.4992,,,,,279.7,,124532.0,,,,,,,,,,,,,
+11.4M cells (cell_atlas.zarr),scanpy (CPU),EPYC 9654 (CPU),-,35836.44,1.0,,2.2959,,,,,230.5,,542131.0,,,,,,,,,,,,,
+harmony_250.h5ad,R harmony (CPU),EPYC 9654 (CPU),-,130.9,7.0,,0.0493,,,,,225.7,,20356.0,,,,,,,,,,,,,
+illumina_pca.zarr,R harmony (CPU),EPYC 9654 (CPU),-,1947.16,7.0,,0.7355,,,,,226.9,,27529.0,,,,,,,,,,,,,

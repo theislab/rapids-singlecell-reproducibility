@@ -6,8 +6,19 @@ This repository contains all scripts to reproduce the associated publication.
 
 - [`use_cases/100M-working.ipynb`](use_cases/100M-working.ipynb) contains the Dask-based
   Tahoe-100M workflow.
-- [`benchmarks/speed/notebooks`](benchmarks/speed/notebooks) contains matching CPU and GPU
-  notebooks and source figures for the million-cell mouse-brain workflow.
+- [`benchmarks/speed/notebooks`](benchmarks/speed/notebooks) contains the matching CPU and GPU
+  benchmark notebooks for 1 million (`1M_bench_*`), 11.4 million (`10M_bench_*`) and 100 million
+  cells (`100M_bench_*`), as run with rapids-singlecell 0.17.0.
+- [`benchmarks/speed/scripts`](benchmarks/speed/scripts) contains the Harmony, energy distance
+  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4.
+- [`benchmarks/speed/supplementary_tables.xlsx`](benchmarks/speed/supplementary_tables.xlsx)
+  contains Supplementary Tables 1 to 5 and the runtime of every individual run. To read them on
+  GitHub, see [`TABLES.md`](benchmarks/speed/TABLES.md) or the CSVs in
+  [`benchmarks/speed/tables`](benchmarks/speed/tables); regenerate both with
+  `uv run benchmarks/speed/export_tables.py`.
+- [`benchmarks/speed/environment`](benchmarks/speed/environment) lists the installed packages of
+  the 0.17.0 benchmark environments (x86_64 and aarch64, CUDA 12 and 13).
+- [`benchmarks/speed/figs`](benchmarks/speed/figs) contains the source figures.
 
 ## Environment
 
