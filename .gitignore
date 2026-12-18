@@ -161,6 +161,9 @@ cython_debug/
 #.idea/
 
 data
+!benchmarks/speed/data/
+benchmarks/speed/data/*
+!benchmarks/speed/data/S*.csv
 lightning_logs
 *.h5ad
 *.h5mu
@@ -183,3 +186,6 @@ out/
 # Benchmark inputs read by benchmarks/speed/scripts (not committed)
 benchmarks/speed/zarr/
 benchmarks/speed/h5/
+
+# macOS
+.DS_Store

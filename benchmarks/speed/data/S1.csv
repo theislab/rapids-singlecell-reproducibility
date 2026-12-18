@@ -1,0 +1,102 @@
+Dataset,Device,Machine,Number of GPUs,Step,Warm-up 1 [sec],Run 1 [sec],Run 2 [sec],Run 3 [sec],Run 4 [sec],Run 5 [sec]
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,read_zarr,13,13,13.2,13,13.3,13.4
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,anndata_to_GPU,6.15,6.03,6.07,6.12,6.11,7.14
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,Total data load and format time,19.205359,19.093016,19.36219,19.203143,19.516579,20.605686
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,flag_gene_family,0.000944,0.000923,0.000914,0.000913,0.00104,0.00155
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,calculate_qc_metrics,0.696,0.127,0.128,0.129,0.129,0.129
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,Filter cells,0.922,0.276,0.281,0.279,0.282,0.284
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,filter_genes,3.07,0.378,0.379,0.375,0.385,0.387
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,normalize_total,0.0121,0.0119,0.0119,0.0119,0.012,0.012
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,log1p,0.0643,0.0223,0.0223,0.0224,0.0223,0.0225
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,highly_variable_genes,4.26,0.201,0.201,0.2,0.2,0.205
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,regress_out,1.87,0.292,0.299,0.296,0.302,0.3
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,scale,0.458,0.142,0.142,0.141,0.139,0.139
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,pca,4.3,1.86,1.85,1.87,1.87,1.87
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,Total Preprocessing time,16.582587,4.114594,4.137014,4.144376,4.182876,4.239534
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,neighbors,6.96,1.64,1.63,1.63,1.64,1.65
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,umap,2.45,2.48,2.42,2.39,2.42,2.5
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,leiden,1.58,1.64,1.63,1.63,1.63,1.64
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,tsne,18.5,18.5,18.4,18.5,18.5,18.5
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,diffmap,6.07,2.48,2.51,2.36,2.24,2.39
+1M cells (10x Genomics mouse brain),GPU,RTX PRO 6000 Blackwell Server Edition,1,Total Processing time,52.265598,30.96663,30.916142,30.77394,30.757395,31.049624
+1M cells (10x Genomics mouse brain),GPU,B200,1,read_zarr,12.3,12.3,12.3,12.7,12.6,12.6
+1M cells (10x Genomics mouse brain),GPU,B200,1,anndata_to_GPU,6.11,6.5,6.13,7.1,6.16,6.2
+1M cells (10x Genomics mouse brain),GPU,B200,1,Total data load and format time,18.51523,18.864372,18.489758,19.873701,18.803616,18.850927
+1M cells (10x Genomics mouse brain),GPU,B200,1,flag_gene_family,0.000932,0.0015,0.00148,0.0046,0.00111,0.00116
+1M cells (10x Genomics mouse brain),GPU,B200,1,calculate_qc_metrics,0.571,0.0739,0.0831,0.0871,0.0724,0.0874
+1M cells (10x Genomics mouse brain),GPU,B200,1,Filter cells,0.932,0.249,0.244,0.274,0.241,0.253
+1M cells (10x Genomics mouse brain),GPU,B200,1,filter_genes,3.1,0.373,0.376,0.38,0.365,0.485
+1M cells (10x Genomics mouse brain),GPU,B200,1,normalize_total,0.00609,0.00736,0.0061,0.0061,0.00602,0.00612
+1M cells (10x Genomics mouse brain),GPU,B200,1,log1p,0.062,0.0166,0.0165,0.0166,0.0165,0.0166
+1M cells (10x Genomics mouse brain),GPU,B200,1,highly_variable_genes,4.29,0.15,0.146,0.147,0.145,0.149
+1M cells (10x Genomics mouse brain),GPU,B200,1,regress_out,1.87,0.264,0.258,0.266,0.257,0.34
+1M cells (10x Genomics mouse brain),GPU,B200,1,scale,0.425,0.0999,0.0998,0.1,0.0997,0.0999
+1M cells (10x Genomics mouse brain),GPU,B200,1,pca,3.67,1.34,1.27,1.27,1.27,1.27
+1M cells (10x Genomics mouse brain),GPU,B200,1,Total Preprocessing time,15.819931,3.47392,3.44438,3.457036,3.328567,3.631781
+1M cells (10x Genomics mouse brain),GPU,B200,1,neighbors,6.67,1.28,1.28,1.28,1.27,1.26
+1M cells (10x Genomics mouse brain),GPU,B200,1,umap,2.68,2.71,2.71,2.71,2.7,2.7
+1M cells (10x Genomics mouse brain),GPU,B200,1,leiden,1.37,1.41,1.42,1.41,1.38,1.43
+1M cells (10x Genomics mouse brain),GPU,B200,1,tsne,15.1,15.2,15.1,15.2,15.2,15.2
+1M cells (10x Genomics mouse brain),GPU,B200,1,diffmap,4.87,1.2,1.18,1.15,1.22,1.22
+1M cells (10x Genomics mouse brain),GPU,B200,1,Total Processing time,46.724462,25.408851,25.340989,25.366115,25.233589,25.567423
+1M cells (10x Genomics mouse brain),GPU,H200,1,read_zarr,13.4,13.7,13.7,14,40.9,13.5
+1M cells (10x Genomics mouse brain),GPU,H200,1,anndata_to_GPU,6.55,6.6,6.56,6.63,8.34,7.96
+1M cells (10x Genomics mouse brain),GPU,H200,1,Total data load and format time,20.028371,20.342767,20.328508,20.751411,49.291493,21.585353
+1M cells (10x Genomics mouse brain),GPU,H200,1,flag_gene_family,0.0013,0.00114,0.00118,0.00116,0.00119,0.00117
+1M cells (10x Genomics mouse brain),GPU,H200,1,calculate_qc_metrics,0.62,0.113,0.111,0.124,0.115,0.113
+1M cells (10x Genomics mouse brain),GPU,H200,1,Filter cells,0.954,0.361,0.274,0.367,0.376,0.345
+1M cells (10x Genomics mouse brain),GPU,H200,1,filter_genes,3.54,0.472,0.449,0.636,0.648,0.447
+1M cells (10x Genomics mouse brain),GPU,H200,1,normalize_total,0.00824,0.00713,0.00717,0.0072,0.00712,0.00715
+1M cells (10x Genomics mouse brain),GPU,H200,1,log1p,0.0698,0.0194,0.0194,0.0194,0.0194,0.0194
+1M cells (10x Genomics mouse brain),GPU,H200,1,highly_variable_genes,4.58,0.196,0.194,0.192,0.194,0.197
+1M cells (10x Genomics mouse brain),GPU,H200,1,regress_out,2.13,0.355,0.274,0.368,0.275,0.365
+1M cells (10x Genomics mouse brain),GPU,H200,1,scale,0.471,0.114,0.114,0.114,0.114,0.114
+1M cells (10x Genomics mouse brain),GPU,H200,1,pca,4.54,1.95,1.94,1.97,1.93,1.94
+1M cells (10x Genomics mouse brain),GPU,H200,1,Total Preprocessing time,18.027762,4.568502,4.450428,4.987478,4.804196,4.717899
+1M cells (10x Genomics mouse brain),GPU,H200,1,neighbors,7.28,1.45,1.41,1.42,1.46,1.41
+1M cells (10x Genomics mouse brain),GPU,H200,1,umap,3,3.06,3.04,3.05,3.05,3.02
+1M cells (10x Genomics mouse brain),GPU,H200,1,leiden,1.64,1.7,1.65,1.74,1.69,1.72
+1M cells (10x Genomics mouse brain),GPU,H200,1,tsne,15.9,15.9,15.9,15.9,15.9,15.9
+1M cells (10x Genomics mouse brain),GPU,H200,1,diffmap,5.43,1.49,1.52,1.51,1.41,1.42
+1M cells (10x Genomics mouse brain),GPU,H200,1,Total Processing time,51.465245,28.331282,28.099463,28.7806,28.455879,28.341531
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,read_zarr,6.88,7.69,6.89,6.77,6.67,6.82
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,anndata_to_GPU,7.81,7.84,7.85,7.84,7.84,7.84
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,Total data load and format time,14.766584,15.607936,14.815657,14.691985,14.58919,14.744228
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,flag_gene_family,0.000695,0.00123,0.000682,0.000675,0.000691,0.000684
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,calculate_qc_metrics,0.532,0.179,0.131,0.132,0.132,0.13
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,Filter cells,4.85,4.33,4.34,4.36,4.35,4.35
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,filter_genes,6.58,4.36,4.37,4.37,4.35,4.37
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,normalize_total,4.65,4.62,4.61,4.61,4.57,4.6
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,log1p,2.49,2.44,2.42,2.42,2.45,2.49
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,highly_variable_genes,10.2,7.73,7.73,7.81,7.83,7.84
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,regress_out,3.14,1.87,1.85,1.84,1.82,1.85
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,scale,0.401,0.155,0.152,0.153,0.153,0.153
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,pca,17.8,15.5,15.3,15.4,15.4,15.6
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,Total Preprocessing time,54.047538,44.630493,44.282398,44.459781,44.431847,44.793647
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,neighbors,6.55,1.85,1.84,1.84,1.85,1.84
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,umap,2.45,2.64,2.62,2.53,2.66,2.4
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,leiden,1.64,1.6,1.65,1.59,1.59,1.6
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,tsne,18.1,18.1,17.9,17.9,18,18.1
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,diffmap,5.4,2.26,2.31,2.43,2.35,2.41
+1M cells (10x Genomics mouse brain),GPU,RTX 5090,1,Total Processing time,88.293072,71.231398,70.775734,70.960338,70.998257,71.260139
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,read_zarr,16.1,20.6,7.06,19.9,7.39,7.35
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,Total data load and format time,16.261257,20.686318,7.159861,20.001181,7.482444,7.447793
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,flag_gene_family,0.00188,0.0012,0.000956,0.00121,0.000952,0.000953
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,calculate_qc_metrics,45.7,27.6,27.8,26.8,29.6,28
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,Filter cells,12.1,5.05,5.06,4.81,6.05,5.03
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,gc.collect,0.316,0.229,0.278,0.314,0.262,0.258
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,filter_genes,19.3,19.4,19.3,19.4,20.3,19.3
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,normalize_total,4.22,3.54,3.52,3.54,3.51,3.54
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,log1p,1.23,1.25,1.24,1.23,1.23,2.1
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,highly_variable_genes,27.7,22.4,22.4,22.4,22.4,22.5
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,Subset to highly variable genes,27.1,26.9,26.8,26.8,27.1,27.1
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,regress_out,20.3,13.7,13.4,14.9,21,21.2
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,scale,14.1,13.9,13.7,13.7,13.9,13.3
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,pca,187,189,183,191,171,184
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,Total Preprocessing time,361.559131,325.447103,319.120826,327.952943,319.292753,329.409148
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,neighbors,62,60,60,61,60,61
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,umap,553,542,566,543,531,539
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,leiden,718,712,727,731,723,728
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,tsne,1459,1481,1474,1468,1504,1467
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,diffmap,56.3,61,57.6,59,59,58
+1M cells (10x Genomics mouse brain),CPU,EPYC 9654 (2 sockets),0,Total Processing time,3213.029702,3183.539162,3206.054452,3192.552562,3198.823107,3183.71029
