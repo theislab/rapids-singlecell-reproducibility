@@ -60,7 +60,7 @@ _Garbage collection and the subsetting to highly variable genes were timed as se
 
 **Supplementary Table 2. Runtime of Harmony batch correction**
 
-Median runtime in seconds of five timed runs after two warm-up runs (three timed runs for some workstation baselines). All implementations ran the Harmony2 model on 50 principal components for 10 outer and 4 clustering iterations with convergence checks disabled. rapids-singlecell ran on a single GPU. Server CPU: AMD EPYC 9654. Workstation CPU: AMD Threadripper PRO 7975WX. CPU runs used 8 threads; on the workstation, harmonypy was built from source for Python 3.14.
+Median runtime in seconds of five timed runs after two warm-up runs (three timed runs for some workstation baselines). All implementations ran the Harmony2 model on 50 principal components for 10 outer and 4 clustering iterations with convergence checks disabled. rapids-singlecell ran on a single GPU. Server CPU: AMD EPYC 9654. Workstation CPU: AMD Threadripper PRO 9975WX. CPU runs used 8 threads; on the workstation, harmonypy was built from source for Python 3.14.
 
 | Dataset | Implementation | Hardware | Median runtime (s) | Speedup over harmonypy, server CPU | Speedup over harmonypy, workstation CPU |
 |---|---|---|---|---|---|
