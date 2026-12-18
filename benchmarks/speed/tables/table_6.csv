@@ -1,4 +1,4 @@
-Supplementary Table 4. Runtime of the energy distance and of Wilcoxon rank-sum tests,,,,
+Supplementary Table 6. Runtime of the energy distance and of Wilcoxon rank-sum tests,,,,
 "Runtimes in seconds, mean ± SD of five timed runs after two warm-up runs, on the PerturbAI whole-brain CRISPR atlas. GPU: rapids-singlecell on two GPUs. CPU: AMD EPYC 9654 with 64 threads, using pertpy 1.3.0 for the energy distance and Scanpy 1.13.0a2 with its illico backend (illico 0.6.0) for the Wilcoxon test. Timings cover the complete function call.",,,,
 Test,Implementation,Hardware,Runtime (s),Speedup over CPU
 Energy distance to non-targeting cells,pertpy,CPU,633 ± 26,

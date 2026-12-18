@@ -138,7 +138,7 @@ def main() -> int:
         "# Supplementary tables",
         "",
         "Generated from `supplementary_tables.xlsx` by `export_tables.py`; do not edit by hand.",
-        "The workbook is the source: every number in Tables 1 to 5 is a formula over the run tabs.",
+        "The workbook is the source: every number in Tables 1 to 3, 5 and 6 is a formula over the run tabs.",
         "The run tabs are only in `tables/`, as CSV.",
         "",
     ]

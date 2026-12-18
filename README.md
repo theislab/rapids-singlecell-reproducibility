@@ -10,15 +10,17 @@ This repository contains all scripts to reproduce the associated publication.
   without outputs: they were developed before the 0.17.0 release, and the runs in the
   supplementary tables were made with them afterwards on 0.17.0.
 - [`benchmarks/speed/scripts`](benchmarks/speed/scripts) contains the Harmony, energy distance
-  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4, and
+  and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 6, and
   [`tahoe_to_zarr.py`](benchmarks/speed/scripts/tahoe_to_zarr.py), which merges the public
   per-plate h5ad files of Tahoe-100M into the chunked Zarr store that the Dask-based 100 million
   cell workflow ([`100M_bench_gpu.ipynb`](benchmarks/speed/notebooks/100M_bench_gpu.ipynb)) reads.
 - [`benchmarks/speed/supplementary_tables.xlsx`](benchmarks/speed/supplementary_tables.xlsx)
-  contains Supplementary Tables 1 to 5 and the runtime of every individual run. To read them on
-  GitHub, see [`TABLES.md`](benchmarks/speed/TABLES.md) or the CSVs in
+  contains Supplementary Tables 1 to 3, 5 and 6 and the runtime of every individual run. To read
+  them on GitHub, see [`TABLES.md`](benchmarks/speed/TABLES.md) or the CSVs in
   [`benchmarks/speed/tables`](benchmarks/speed/tables); regenerate both with
-  `uv run benchmarks/speed/export_tables.py`.
+  `uv run benchmarks/speed/export_tables.py`. Supplementary Table 4 (agreement between
+  rapids-singlecell and its CPU references) summarizes
+  [`COMPARISON_RESULTS.md`](benchmarks/comparison/COMPARISON_RESULTS.md).
 - [`benchmarks/speed/environment`](benchmarks/speed/environment) lists the installed packages of
   the 0.17.0 benchmark environments (x86_64 and aarch64, CUDA 12 and 13).
 - [`benchmarks/speed/runtime_plots.ipynb`](benchmarks/speed/runtime_plots.ipynb) draws the runtime
