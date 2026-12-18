@@ -55,3 +55,16 @@ cp out/report/summary.md COMPARISON_RESULTS.md
   outputs are gated on correlation or agreement.
 - UMAP is held to the CPU's own seed-to-seed variation.
 - Harmony compares `harmony2` with harmonypy 2, both with `max_iter_harmony=20`.
+
+### Coverage added after the first run, and known gaps
+
+- `spatial_neighbors`, `nhood`, `ripley`, `sepal`, `aggregate`, `scanpy_core_utilities` and
+  `decoupler_methods_extra` were added after the run that produced `COMPARISON_RESULTS.md`. They have
+  not been measured on a GPU yet, and their gating thresholds mirror the nearest existing group and
+  have not been reviewed. Ripley `F`, the neighbourhood-enrichment z-score and the GSEA adjusted
+  p-values depend on random draws that differ between implementations, so they are recorded
+  without a verdict.
+- Not compared: `pp.dsb` and `pp.wnn` (their references are R packages), `normalize_shifted_clr`
+  with `alpha=None`, `calculate_niche`, `Distance.bootstrap`, and multi-GPU execution.
+  `gr.neighbors` is a module of graph-builder classes, exercised only through
+  `spatial_neighbors_from_builder`, and `ptg.MeanVar` is the result type of `Distance.bootstrap`.

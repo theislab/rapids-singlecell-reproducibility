@@ -130,6 +130,35 @@ CRITERIA: dict[str, list[tuple[str, str, float]]] = {
         ("score_genes.pearson_correlation", ">=", 0.9999),
         ("sqrt.float32_allclose_excess", "<=", 1.0),
     ],
+    # Groups below were added after the original suite. The harness needs at least one gating
+    # metric per group; thresholds mirror the nearest existing group and, like every threshold
+    # not taken from the publication, are the authors' choice and have not been reviewed.
+    "aggregate": [("*.pearson_correlation", ">=", 0.999999)],
+    "decoupler_methods_extra": [
+        ("gsva.score.pearson_correlation", ">=", 0.999),
+        ("ora.score.pearson_correlation", ">=", 0.999),
+        ("ora.adjusted_pvalue.pearson_correlation", ">=", 0.999),
+        ("viper.score.pearson_correlation", ">=", 0.999),
+        ("gsea.score.pearson_correlation", ">=", 0.999),
+        ("query_set.*.pearson_correlation", ">=", 0.999),
+    ],
+    "nhood": [
+        ("interaction_matrix.*.pearson_correlation", ">=", 0.99999),
+        ("nhood_enrichment.count.pearson_correlation", ">=", 0.99999),
+    ],
+    "ripley": [
+        ("G.statistic.pearson_correlation", ">=", 0.999),
+        ("L.statistic.pearson_correlation", ">=", 0.999),
+    ],
+    "scanpy_core_utilities": [
+        ("filter_highly_variable.var_names.index_agreement", ">=", 1.0),
+        ("flag_gene_family.*.exact_agreement", ">=", 1.0),
+    ],
+    "sepal": [
+        ("sepal_score.pearson_correlation", ">=", 0.999),
+        ("sepal_score.nan_mask_agreement", ">=", 1.0),
+    ],
+    "spatial_neighbors": [("*.connectivities.graph_jaccard", ">=", 0.99)],
     "spatial_autocorr": [
         ("moran.I.pearson_correlation", ">=", 0.999999),
         ("geary.C.pearson_correlation", ">=", 0.999999),
@@ -138,6 +167,21 @@ CRITERIA: dict[str, list[tuple[str, str, float]]] = {
 
 # Computed and reported, not gated.
 EVIDENCE: dict[str, list[str]] = {
+    "aggregate": ["*.allclose_excess"],
+    "decoupler_methods_extra": ["*.allclose_excess", "gsea.adjusted_pvalue.pearson_correlation"],
+    "nhood": ["*.allclose_excess", "nhood_enrichment.zscore.pearson_correlation"],
+    "ripley": ["*.allclose_excess", "F.statistic.pearson_correlation"],
+    "scanpy_core_utilities": [
+        "filter_highly_variable.X.allclose_excess",
+        "normalize_shifted_clr.X.allclose_excess",
+        "normalize_shifted_clr.X.pearson_correlation",
+    ],
+    "sepal": ["sepal_score.allclose_excess"],
+    "spatial_neighbors": [
+        "*.connectivities.graph_exact_agreement",
+        "*.connectivities.allclose_excess",
+        "*.distances.allclose_excess",
+    ],
     "co_occurrence": ["occurrence.allclose_excess"],
     "decoupler_methods": ["*.allclose_excess"],
     "distance": ["*.pairwise.allclose_excess", "*.onesided.allclose_excess"],
