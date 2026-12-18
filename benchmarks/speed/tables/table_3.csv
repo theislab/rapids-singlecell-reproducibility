@@ -8,7 +8,7 @@ Highly variable genes,88.0,141 ± 0,153 ± 1,146 ± 1,110 ± 0
 Subset to highly variable genes,included above,included above,included above,included above,112 ± 1
 Scale,4.45,2.37 ± 0.19,2.47 ± 0.13,2.37 ± 0.10,113 ± 1
 PCA,107,11.0 ± 0.2,12.5 ± 0.1,11.9 ± 0.2,2.91 ± 0.41
-Transfer of principal components to the CPU,included in PCA,included in PCA,included in PCA,included in PCA,58.5 ± 1.5
+Compute and collect the PCA embedding on the CPU,included in PCA,included in PCA,included in PCA,included in PCA,58.5 ± 1.5
 Neighbors,245,55.5 ± 1.2,59.2 ± 1.6,60.4 ± 0.5,392 ± 32
 UMAP,"19,185",31.5 ± 0.1,41.2 ± 0.2,36.8 ± 0.1,238 ± 1
 Leiden,"14,070",13.0 ± 0.3,16.4 ± 0.1,16.7 ± 0.1,196 ± 1
@@ -16,5 +16,5 @@ Total as in the main text,"33,699",255 ± 1,284 ± 2,275 ± 1,"1,165 ± 34"
 "Speedup over CPU, total as in the main text",,132×,118×,123×,
 Total of all listed steps,"35,834",319 ± 1,353 ± 3,341 ± 1,"1,223 ± 34"
 "Speedup over CPU, all listed steps",,112×,101×,105×,
-The total in the main text leaves out the quality-control metrics for 11.4 million cells and the transfer of the principal components for 100 million cells.,,,,,
+The total in the main text leaves out the quality-control metrics for 11.4 million cells and the computation and collection of the PCA embedding on the CPU for 100 million cells.,,,,,
 The CPU workflow on 100 million cells failed in all three attempts with a segmentation fault during the neighbor search.,,,,,

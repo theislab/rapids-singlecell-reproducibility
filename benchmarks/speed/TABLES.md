@@ -60,7 +60,7 @@ _Garbage collection and the subsetting to highly variable genes were timed as se
 
 **Supplementary Table 2. Runtime of Harmony batch correction**
 
-Median runtime in seconds of five timed runs after two warm-up runs (three timed runs for some workstation baselines). All implementations ran the Harmony2 model on 50 principal components for 10 outer and 4 clustering iterations with convergence checks disabled. rapids-singlecell ran on a single GPU. Server CPU: AMD EPYC 9654. Workstation CPU: AMD Threadripper PRO 7975WX. CPU runs used 8 threads; on the workstation, harmonypy was built from source for Python 3.14.
+Median runtime in seconds of five timed runs after two warm-up runs (three timed runs for some workstation baselines). All implementations ran the Harmony2 model on 50 principal components for 10 outer and 4 clustering iterations with convergence checks disabled. rapids-singlecell ran on a single GPU. Server CPU: AMD EPYC 9654. Workstation CPU: AMD Threadripper PRO 9975WX. CPU runs used 8 threads; on the workstation, harmonypy was built from source for Python 3.14.
 
 | Dataset | Implementation | Hardware | Median runtime (s) | Speedup over harmonypy, server CPU | Speedup over harmonypy, workstation CPU |
 |---|---|---|---|---|---|
@@ -106,7 +106,7 @@ Runtimes in seconds. GPU columns give the mean ± SD of five timed runs after on
 | Subset to highly variable genes | included above | included above | included above | included above | 112 ± 1 |
 | Scale | 4.45 | 2.37 ± 0.19 | 2.47 ± 0.13 | 2.37 ± 0.10 | 113 ± 1 |
 | PCA | 107 | 11.0 ± 0.2 | 12.5 ± 0.1 | 11.9 ± 0.2 | 2.91 ± 0.41 |
-| Transfer of principal components to the CPU | included in PCA | included in PCA | included in PCA | included in PCA | 58.5 ± 1.5 |
+| Compute and collect the PCA embedding on the CPU | included in PCA | included in PCA | included in PCA | included in PCA | 58.5 ± 1.5 |
 | Neighbors | 245 | 55.5 ± 1.2 | 59.2 ± 1.6 | 60.4 ± 0.5 | 392 ± 32 |
 | UMAP | 19,185 | 31.5 ± 0.1 | 41.2 ± 0.2 | 36.8 ± 0.1 | 238 ± 1 |
 | Leiden | 14,070 | 13.0 ± 0.3 | 16.4 ± 0.1 | 16.7 ± 0.1 | 196 ± 1 |
@@ -115,7 +115,7 @@ Runtimes in seconds. GPU columns give the mean ± SD of five timed runs after on
 | Total of all listed steps | 35,834 | 319 ± 1 | 353 ± 3 | 341 ± 1 | 1,223 ± 34 |
 | Speedup over CPU, all listed steps |  | 112× | 101× | 105× |  |
 
-_The total in the main text leaves out the quality-control metrics for 11.4 million cells and the transfer of the principal components for 100 million cells._
+_The total in the main text leaves out the quality-control metrics for 11.4 million cells and the computation and collection of the PCA embedding on the CPU for 100 million cells._
 
 _The CPU workflow on 100 million cells failed in all three attempts with a segmentation fault during the neighbor search._
 
@@ -188,7 +188,7 @@ _Energy was measured per benchmark task. The CPU workflow on 11.4 million cells 
 | 11.4M cells, all listed steps | 2× B200 | 317.51 | 319.85 | 320.36 | 318.52 | 317.37 | 318.72 | 1.35 | #,##0 | 319 ± 1 |
 | 11.4M cells, all listed steps | 2× H200 | 358.31 | 353.27 | 352.30 | 351.07 | 351.98 | 353.39 | 2.86 | #,##0 | 353 ± 3 |
 | 11.4M cells, all listed steps | 2× RTX PRO 6000 BSE | 340.85 | 341.43 | 341.88 | 342.14 | 339.81 | 341.22 | 0.93 | #,##0 | 341 ± 1 |
-| 100M cells, steps without transfer of principal components | 8× B200 | 1,172.03 | 1,148.33 | 1,142.23 | 1,139.92 | 1,222.09 | 1,164.92 | 34.40 | #,##0 | 1,165 ± 34 |
+| 100M cells, steps without computing and collecting the PCA embedding | 8× B200 | 1,172.03 | 1,148.33 | 1,142.23 | 1,139.92 | 1,222.09 | 1,164.92 | 34.40 | #,##0 | 1,165 ± 34 |
 | 100M cells, all listed steps | 8× B200 | 1,228.83 | 1,208.33 | 1,202.23 | 1,197.42 | 1,280.39 | 1,223.44 | 34.01 | #,##0 | 1,223 ± 34 |
 
 ## Workflow runs

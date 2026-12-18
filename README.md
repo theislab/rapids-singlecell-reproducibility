@@ -8,7 +8,9 @@ This repository contains all scripts to reproduce the associated publication.
   Tahoe-100M workflow.
 - [`benchmarks/speed/notebooks`](benchmarks/speed/notebooks) contains the matching CPU and GPU
   benchmark notebooks for 1 million (`1M_bench_*`), 11.4 million (`10M_bench_*`) and 100 million
-  cells (`100M_bench_*`), as run with rapids-singlecell 0.17.0.
+  cells (`100M_bench_*`), as run with rapids-singlecell 0.17.0. The notebooks are committed
+  without outputs: they were developed before the 0.17.0 release, and the runs in the
+  supplementary tables were made with them afterwards on 0.17.0.
 - [`benchmarks/speed/scripts`](benchmarks/speed/scripts) contains the Harmony, energy distance
   and Wilcoxon benchmark scripts behind Supplementary Tables 2 and 4.
 - [`benchmarks/speed/supplementary_tables.xlsx`](benchmarks/speed/supplementary_tables.xlsx)
